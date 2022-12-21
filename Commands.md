@@ -17,7 +17,7 @@ This command is used to display a player character's profile information.
 | Property | Description                             |
 |----------|-----------------------------------------|
 | Name     | +finger                                 |
-| Type     | New                                     |
+| Type     | Original                                |
 | Aliases  | finger, oocfinger, +oocfinger           |
 
 ### Usage
