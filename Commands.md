@@ -34,4 +34,8 @@ Paste an example here.
 
 # Combat commands
 
+WIP
+
 # System commands
+
+WIP
