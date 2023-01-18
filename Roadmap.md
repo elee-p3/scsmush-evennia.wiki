@@ -31,6 +31,30 @@ Unlike Scenes, posts only ever have one "participant," in the sense of the autho
 
 This does imply that there is a kind of "tagging" that applies to both Scenes and Posts as I've described them, at least to mark them as "related to the same plot." Maybe that's a flaw with this proposal to distinguish these two models. But I'll pause these general thoughts here and note the specific features instead.
 
+## Non-Combat To-Do
+
+* Player editing of logs
+* Sorting of logs on website
+* Categorization/tagging of logs as, e.g., relevant to a specific plot
+* Cutscenes integrated with logs on website
+* "Plot notes": display of some overview of the plot thus far on the website separate from the logs
+* Scene scheduling
+* Something that looks like @bb to people in-client, however it actually works
+** If time: "scene availability," basically, individual calendars so players can try to schedule with each other, like a MUSH Calendly or something (which I don't think exists and I think is a neat idea, but which no one would expect us to have and for which I have no proof of concept)
+
+## Combat To-Do
+
+* Multitargeting
+* Ability to "cancel" an attack if you didn't mean to do it
+* Ability to "transfer" an attack to someone else (e.g., you all OOCly agree that one character can cover another)
+* Healing that depreciates depending on how much someone has been healed
+* More effects (persisting buffs attached to heals, persisting debuffs)
+* "Bossmode" to multiply LF and interact with action counter when implemented
+* "Minions" to spawn character bits from templates and give them combat commands
+* "Parties" to designate characters as on the same side in a given fight
+* "Time Limits" to track number of actions and decide, based on the comparative LF of the Parties, what the result is at the end of the time limit (win/loss/draw)
+** If time: "Challenges"/MMO-Style Checks for characters in bossmode to impose on parties, like "do X damage this round or you all take damage" or "designate a defender and make sure they survive this next attack or you all take damage" (see my chatter in the combat_design channel on Discord)
+
 # [Archive] Proposed Roadmap for Future SCSMUSH Development (Mar 25, 2022)
 
 ## Scenes V2
