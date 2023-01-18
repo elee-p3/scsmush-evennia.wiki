@@ -31,6 +31,12 @@ Unlike Scenes, posts only ever have one "participant," in the sense of the autho
 
 This does imply that there is a kind of "tagging" that applies to both Scenes and Posts as I've described them, at least to mark them as "related to the same plot." Maybe that's a flaw with this proposal to distinguish these two models. But I'll pause these general thoughts here and note the specific features instead.
 
+## Notes After Chatting With Eugene: Poses and Posts
+
+Upon reflection, I compared the wrong things: posts are like _poses_, and "boards" are like scenes. Poses and posts have a single author and are a subset of a larger set that is "relevant" to specific groups of people. For scenes, the group of people is in the "room" in the game, and for boards, the group is the subscribers. But in theory, we could make poses more like posts, e.g., if you go to a room with an ongoing scene, the game could offer to show you all the "unread poses" that you missed (so you don't even have to look at the log on the website to see what's happened), much like one would expect to be pinged by a board to which they're subscribed. Posts have subject lines and poses do not, but other than that, conceptually, they're chunks of information with an author relevant to some self-selecting group.
+
+So as Eugene just said: "once we build an 'alerter' for one system, we could just use it for the other." What's missing is some sort of "asynchronous alert" that's needed for bulletin board posts and a way to designate yourself a relevant party, e.g., subscribe to a board, much as you would move to a room on game to observe a scene live and watch the poses scroll by.
+
 ## Non-Combat To-Do
 
 * Player editing of logs
