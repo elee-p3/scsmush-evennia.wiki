@@ -1,4 +1,35 @@
-# Proposed Roadmap for Future SCSMUSH Development
+# Updated Roadmap for SCSMUSH Development (Jan 2023)
+
+SCSMUSH's first plot arc is concluding this month and, now that the combat system is online, its second will feature the Cosmos Cup, a worldwide fighting tournament. This will be an opportunity for friends new to SCSMUSH (and potentially other MUSHers from the broader community who apply to join and seem cool) to join and try out the features we've been developing.
+
+By _April 2023_, in anticipation of this (at least temporarily) increased user base, my main goals are an expansion of autologger features, a scene scheduler or calendar, a new version of bboards made in Django and integrated with the previous two features, and some new combat features. I'll separate the combat features into their own category and begin by discussing the first three goals collectively.
+
+## Overview: The Purpose of Bulletin Boards
+
+By default, chat roleplay is ephemeral. Unless you copy and paste and save it to text, when you close the chat, it disappears. This can be disappointing if you like going back and re-reading your good times. But it can also be an obstacle to maintaining a running storyline: unlike in a tabletop game like D&D, MUSHers may or may not be present for any given scene, whether for OOC reasons (scheduling) or IC (character shouldn't be there). Even if a character doesn't ICly know what is happening without them there, a player might OOCly want to for various reasons (like, the scene might plausibly have some repercussion relevant to their character). So, players have various ways of communicating OOCly to facilitate roleplaying. These typically are:
+
+* OOC chat, communicated to the same room, not stored.
+* Game-wide chat "channels," like "Public," which are stored but typically used for in-the-moment purposes like announcing that a scene is starting or just shooting the shit with other people logged in.
+* Paging, a private message to anyone (or multiple people) currently logged in.
+* Mailing, a private message to anyone (or multiple people) that is stored and, if a player is not logged in when they receive it, they are pinged with a notification about unread messages once they do log in. This is basically in-game email.
+* Bulletin boards, for public announcements that are stored and allow players to subscribe to specific boards with different topics (like, the doings of a specific in-game faction their character might belong to), meaning that if they log in with unread posts on said boards, they are pinged with a notification.
+
+Because of the public and stored nature of bulletin boards, they are the mode of communication most suited for 1) announcing an upcoming scene that you want anyone subscribed to a board to know about and be able to attend and 2) posting a "cutscene," a little snippet of RP with your character doing something between scenes. But as you might imagine, this involves some drawbacks:
+
+* For announcing scenes, although characters are pinged when they have unread posts, they might read the post and then forget; the game does not know when the scene is scheduled for, as that's just text in a post, and does not ping people again like a proper calendar would.
+* For cutscenes, this content is separated from the logs where the rest of the RP is stored. When going back years later to read a plot, the cutscenes do not appear in the list of logs. Players can get around this by compiling board points into "artificial" logs and posting them to the site by finessing the autologger, but board posts relevant to a plot (which could include staff announcements, too) are not integrated into the list of logs.
+
+What's important to keep in mind is the habits of MUSHers, as I understand them: old hands are used to logging into the client and finding what they're looking for, typically by getting pinged with unread mails or posts or looking to see who is where doing what, and only going to a website for specific archived information like logs. Those habits may not be universal anymore, since Ares, the Ruby-based alternative to Evennia, is more closely integrated with its website (e.g., allows combined play-by-post and in-client posing). But I think most of my pals are used to operating this way. So if we just put information like "upcoming scenes" in a widget on the homepage, they might not see it, because they'll log in using a downloaded MUSHing client instead of using the web client.
+
+If my understanding of my fellow MUSHers is correct, then what we want are features that ping characters in-client about RP relevant to them (upcoming scheduled scenes, posts on boards they are subscribed to, mails) and that display archived information coherently on the website.
+
+## Posts
+
+Thinking this way, I think what we want is 1) a Django model for a "post" that can include announcements and cutscenes, which can be tagged as relevant to a plot and then displayed in the website archive in chronological order along with  and 2) to develop the Scenes model so that they can be scheduled for the future, described in advance, and ping players in-game (along with a homepage widget for Upcoming Scenes just in case).
+
+Unlike Scenes, posts only ever have one "participant," the person posting. But 
+
+# [Archive] Proposed Roadmap for Future SCSMUSH Development (Mar 25, 2022)
 
 ## Scenes V2
 Complete Daniel Otero's unparalleled genius plan for scenes, logs, announcements, and the calendar.
