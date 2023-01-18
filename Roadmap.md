@@ -25,9 +25,11 @@ If my understanding of my fellow MUSHers is correct, then what we want are featu
 
 ## Posts
 
-Thinking this way, I think what we want is 1) a Django model for a "post" that can include announcements and cutscenes, which can be tagged as relevant to a plot and then displayed in the website archive in chronological order along with  and 2) to develop the Scenes model so that they can be scheduled for the future, described in advance, and ping players in-game (along with a homepage widget for Upcoming Scenes just in case).
+Thinking this way, I think what we want is 1) a Django model for a "post" that can include announcements and cutscenes, which can be tagged as relevant to a plot and then displayed in the website archive in chronological order along with logs, and 2) to develop the Scenes model so that they can be scheduled for the future, described in advance, and ping players in-game (along with a homepage widget for Upcoming Scenes just in case).
 
-Unlike Scenes, posts only ever have one "participant," the person posting. But 
+Unlike Scenes, posts only ever have one "participant," in the sense of the author or person posting. But some posts are effectively one-person "logs" in terms of their relevance for RP (announcements containing background information relevant to a plot and cutscenes) and some are not (staff announcements about updates to the game, scheduled scenes that may or may not actually happen and shouldn't show up among logs if they don't, posts only relevant to a specific faction). So we can think of a post as information that is stored, available to everyone subscribed to the "board" of which it is a subset (which is sometimes everyone, like for staff announcements), and notifying those to whom it is available when unread. We could then have posts of specific "boards" (like Plot Information and Cutscenes) be displayed on the website in the log archive integrated with the list of scenes, and tag posts and scenes alike with relevance to specific categories (like plot arcs) so they'd all display together.
+
+This does imply that there is a kind of "tagging" that applies to both Scenes and Posts as I've described them, at least to mark them as "related to the same plot." Maybe that's a flaw with this proposal to distinguish these two models. But I'll pause these general thoughts here and note the specific features instead.
 
 # [Archive] Proposed Roadmap for Future SCSMUSH Development (Mar 25, 2022)
 
