@@ -40,7 +40,7 @@ This does imply that there is a kind of "tagging" that applies to both Scenes an
 * "Plot notes": display of some overview of the plot thus far on the website separate from the logs
 * Scene scheduling
 * Something that looks like @bb to people in-client, however it actually works
-** If time: "scene availability," basically, individual calendars so players can try to schedule with each other, like a MUSH Calendly or something (which I don't think exists and I think is a neat idea, but which no one would expect us to have and for which I have no proof of concept)
+* If time: "scene availability," basically, individual calendars so players can try to schedule with each other, like a MUSH Calendly or something (which I don't think exists and I think is a neat idea, but which no one would expect us to have and for which I have no proof of concept)
 
 ## Combat To-Do
 
@@ -53,7 +53,7 @@ This does imply that there is a kind of "tagging" that applies to both Scenes an
 * "Minions" to spawn character bits from templates and give them combat commands
 * "Parties" to designate characters as on the same side in a given fight
 * "Time Limits" to track number of actions and decide, based on the comparative LF of the Parties, what the result is at the end of the time limit (win/loss/draw)
-** If time: "Challenges"/MMO-Style Checks for characters in bossmode to impose on parties, like "do X damage this round or you all take damage" or "designate a defender and make sure they survive this next attack or you all take damage" (see my chatter in the combat_design channel on Discord)
+* If time: "Challenges"/MMO-Style Checks for characters in bossmode to impose on parties, like "do X damage this round or you all take damage" or "designate a defender and make sure they survive this next attack or you all take damage" (see my chatter in the combat_design channel on Discord)
 
 # [Archive] Proposed Roadmap for Future SCSMUSH Development (Mar 25, 2022)
 
