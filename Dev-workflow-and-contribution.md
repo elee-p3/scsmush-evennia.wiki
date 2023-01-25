@@ -4,9 +4,9 @@ With multiple people working on this project, it's crucial that we all agree on 
 
 1. Always do your work in a local git branch! Don't work directly on `main`.
 1. To merge your changes into `main` branch:
-   - Before merging your branch, make sure to rebase from the `main` branch to get all of the changes since you last sync'd. [See below](#link-TODO)
-   - After rebasing, make sure that you run the combined changes locally to ensure there are no issues prior to merging upstream.
-   - Merge your branch with main, _then_ `git push` upstream. Don't push your branch directly to `origin main`.
+   1. Before merging your branch, make sure to rebase from the `main` branch to get all of the changes since you last sync'd. [See below](#link-TODO)
+   1. After rebasing, make sure that you run the combined changes locally to ensure there are no issues prior to merging upstream.
+   1. Merge your branch with main, _then_ `git push` upstream. Don't push your branch directly to `origin main`.
 1. Never, ***ever*** run `evennia makemigrations` without specifying a single django app (e.g., `world.scenes`) to make. Bad stuff happens if you make all migrations.
 1. Don't create data migrations.
 
