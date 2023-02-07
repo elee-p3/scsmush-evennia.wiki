@@ -2,7 +2,7 @@ With multiple people working on this project, it's crucial that we all agree on 
 
 ## TL;DR:
 
-1. Always do your [work in a local git branch](#work-in-a-local-git-branch)! Don't work directly on `main`.
+1. Always do your [work in a local git branch](#work-in-a-feature-branch)! Don't work directly on `main`.
 1. To merge your changes into `main` branch:
    1. Before merging your branch, make sure to rebase from the `main` branch to get all of the changes since you last sync'd. [See below](#how-to-merge-your-changes)
    1. After rebasing, make sure that you run the combined changes locally to ensure there are no issues prior to merging upstream.
@@ -12,7 +12,7 @@ With multiple people working on this project, it's crucial that we all agree on 
 
 ## The gory details
 
-### Work in a local git branch
+### Work in a feature branch
 
 Don't do any development work in the `main` branch. Why? So many reasons, but among them:
 
@@ -21,7 +21,7 @@ Don't do any development work in the `main` branch. Why? So many reasons, but am
 * Makes it harder to revert your changes.
 * Makes it harder to understand the history/sequencing of changes.
 
-What to do instead:
+What to do instead: create a branch just for the change you want to make (can be big or small) and keep it separate until it's done. These branches are typically called "feature branches" or "development branches," but terminology differs between organizations.
 
 1. You're ready to create a new set of related changes / new feature / etc.
 1. `git checkout main` and `git pull`: make sure that you have the latest changes before you branch for your own development.
@@ -46,6 +46,15 @@ What to do instead:
 1. When your changes are all done, everything is working, you're pretty sure you haven't broken anything (lol testing what's that), and you want everybody else to see it...
    1. Follow the steps to [merge your changes](#how-to-merge-your-changes) below.
 
+
+### How to manage multiple changes at once
+
+One of the benefits of working in branches is that you can put orthogonal projects/changes in different branches to keep them from interfering with each other.
+
+If you try to make multiple unrelated changes at the same time in the same feature branch (or even worse, on `main` branch), it's very easy to get into a state where you've made intertwined changes, neither of which is working, and neither of which can be submitted or reverted cleanly.
+
+Instead, you can use _multiple_ feature branches ([as above](#work-in-a-feature-branch)). Because each branch is self-contained, you can switch which branch you're working on and ensure that the changes for that branch stay only on that branch. I typically have anywhere from 3-10 branches going at once depending on how many irons I have in the fire.
+
 ### How to merge your changes
 
 Merging changes is not straightforward in git, nor is there one way to do it. There are many different conventions one could use, so I've picked one that makes things the simplest and we'll roll with that.
@@ -68,3 +77,4 @@ Here's how it works. For the sake of simplicity, I'll use `feature-branch` to me
    1. Switch to the main branch (`git checkout main`)
    1. Merge your feature branch into `main` using `git merge feature-branch`
       1. If you did it right, there will be no merge conflicts here because you will have already rebased all changes from `main` into your feature branch prior to merging back into the `main` branch. If there are merge conflicts, that's a sign something's gone wrong.
+   1. Push the changes to everybody with `git push origin main` (you can also use `git push`, but that will push ALL branches, even your local feature branches, which you may or may not want to push)
