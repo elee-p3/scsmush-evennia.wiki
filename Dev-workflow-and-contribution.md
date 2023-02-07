@@ -53,6 +53,8 @@ One of the benefits of working in branches is that you can put orthogonal projec
 
 If you try to make multiple unrelated changes at the same time in the same feature branch (or even worse, on `main` branch), it's very easy to get into a state where you've made intertwined changes, neither of which is working, and neither of which can be submitted or reverted cleanly.
 
+Keeping changes in separate branches also makes it really easy to tell which changes are towards which goal/purpose, especially if two different changes both need to touch the same file (specially common central files like `settings.py`, `urls.py`, etc.).
+
 Instead, you can use _multiple_ feature branches ([as above](#work-in-a-feature-branch)). Because each branch is self-contained, you can switch which branch you're working on and ensure that the changes for that branch stay only on that branch. I typically have anywhere from 3-10 branches going at once depending on how many irons I have in the fire.
 
 ### How to merge your changes
