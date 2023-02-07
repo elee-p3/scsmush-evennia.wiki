@@ -4,7 +4,7 @@ With multiple people working on this project, it's crucial that we all agree on 
 
 1. Always do your [work in a local git branch](#work-in-a-local-git-branch)! Don't work directly on `main`.
 1. To merge your changes into `main` branch:
-   1. Before merging your branch, make sure to rebase from the `main` branch to get all of the changes since you last sync'd. [See below](#link-TODO)
+   1. Before merging your branch, make sure to rebase from the `main` branch to get all of the changes since you last sync'd. [See below](#how-to-merge-your-changes)
    1. After rebasing, make sure that you run the combined changes locally to ensure there are no issues prior to merging upstream.
    1. Merge your branch with main, _then_ `git push` upstream. Don't push your branch directly to `origin main`.
 1. Never, ***ever*** run `evennia makemigrations` without specifying a single django app (e.g., `world.scenes`) to make. Bad stuff happens if you make all migrations.
@@ -44,4 +44,27 @@ What to do instead:
    1. `git checkout <other-branch>` to switch away to another branch. Note that `-b` is not needed if you're switching to an existing branch like `main`.
    1. When you're ready to go back to work, `git checkout <my-feature-branch>` and you're right back in action.
 1. When your changes are all done, everything is working, you're pretty sure you haven't broken anything (lol testing what's that), and you want everybody else to see it...
-   1. Follow the steps to merge your changes below.
+   1. Follow the steps to [merge your changes](#how-to-merge-your-changes) below.
+
+### How to merge your changes
+
+Merging changes is not straightforward in git, nor is there one way to do it. There are many different conventions one could use, so I've picked one that makes things the simplest and we'll roll with that.
+
+To give a quick "why this way" without explaining too much crazy git stuff:
+
+* git models its history as a TREE of commits. Not a log. A TREE.
+* While trees are an elegant structure for computers, they quickly surpass human comprehension once they grow beyond a few levels/branches. Linear structures are much easier for us feeble hew-mahns to understand.
+* Using `rebase` in the way described below results in a git repo history that "linearizes" all of the branches so that you don't get a crazy tree-xplosion.
+
+Here's how it works. For the sake of simplicity, I'll use `feature-branch` to mean _*your feature/development branch*_. In practice it will be named however you named it. `main` on the other hand, is literally called `main`.
+
+1. You `git rebase` from `main` branch into `feature-branch` while you're working. To pick up new changes from `main`:
+   1. `git pull` to pull the latest changes from the GitHub repo to your local machine
+   1. Make sure you're on `feature-branch` (`git checkout feature-branch` if you're not)
+   1. Rebase main INTO your feature-branch using `git rebase main`
+      1. If there are conflicts between your changes and the `main` branch changes, you'll have to resolve them just as with any pull/merge
+1. You `git merge` from your feature/development branch into `main` branch when you're done with your feature.
+   1. Make sure that all changes from `main` are already rebased into your feature branch (i.e., repeat the steps above one last time)
+   1. Switch to the main branch (`git checkout main`)
+   1. Merge your feature branch into `main` using `git merge feature-branch`
+      1. If you did it right, there will be no merge conflicts here because you will have already rebased all changes from `main` into your feature branch prior to merging back into the `main` branch. If there are merge conflicts, that's a sign something's gone wrong.
