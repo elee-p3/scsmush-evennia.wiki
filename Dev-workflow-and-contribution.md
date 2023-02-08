@@ -49,6 +49,9 @@ What to do instead: create a branch just for the change you want to make (can be
 
 ### How to manage multiple changes at once
 
+> _*NOTE*_: This is not recommended with changes that affect database schema / migrations! Switching branches when you've applied new
+> migrations in one branch may break your development database for your other branches until changes are rebased in.
+
 One of the benefits of working in branches is that you can put orthogonal projects/changes in different branches to keep them from interfering with each other.
 
 If you try to make multiple unrelated changes at the same time in the same feature branch (or even worse, on `main` branch), it's very easy to get into a state where you've made intertwined changes, neither of which is working, and neither of which can be submitted or reverted cleanly.
