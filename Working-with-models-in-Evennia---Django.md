@@ -2,7 +2,7 @@ This is a dumping ground, for now. Please add to it!
 
 # Background
 
-# Single-Table Inheritance
+## Single-Table Inheritance
 
 Django allows [polymorphism](https://en.wikipedia.org/wiki/Polymorphism_(computer_science)) and [inheritance](https://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)) in models using an approach called "Single-Table Inheritance." This is a pretty gnarly way of doing things and is best avoided as it really complicates life, but as with all things, it's what Evennia chose to use. (If you're curious about some of the pitfalls of single-table inheritance, [here's one](https://docs.gitlab.com/ee/development/database/single_table_inheritance.html)).
 
@@ -77,3 +77,36 @@ Evennia has an extremely DEEP inheritance hierarchy. If you know anything about 
 Shit like ☝️ that. The full tree is HUGE. Plz hold....[here you go](https://www.evennia.com/docs/0.9.5/Typeclasses.html#typeclasses).
 
 So yeah...good luck.
+
+## Apps in Django
+
+Apps are the core unit of module/bundling in Django. The idea is that all the models, views, controllers, etc. for one unit of functionality are all separable and independently distributable in distinct apps. See [the starting tutorial](https://docs.djangoproject.com/en/4.2/intro/tutorial01/#creating-the-polls-app) for more info.
+
+This is an important concept and distinction because:
+
+1. Migrations are generated on a per-app basis for the models in each app. It is VERY important that you always `evennia makemigrations` while specifying a specific app so that you don't inadvertently make migrations for Evennia itself. Baaaaad.
+2. When making references to models, urls, etc. between apps/modules, you'll need to reference the other app by name to access the goodies inside (i.e., as opposed to the python package/path that you'd expect).
+
+As a concrete example, when you want to create a relationship between models, you may need to provide a raw string (yep 😭 ) that specifies `<target_app_label>.<target_model_classname>`:
+
+```python
+# The character responsible for authoring this messageboard post.
+author = models.ForeignKey(
+    "objects.Character",
+    blank=True,
+    null=True,
+    on_delete=models.SET_NULL,
+)
+```
+
+In this case, the built-in Evennia model `Character` is in the `objects` app provided by Evennia.
+
+### Figuring out what app an Evennia model is in
+
+Pretty tricky actually. Maybe there's an easier way, but what I figured out is that all Django model classes are automatically tagged with a hidden app label field. All you have to do is get your hands on the class and you an figure out what app its in. This can be done easily in `evennia shell`:
+
+```python
+>> from typeclasses.characters import Character
+>> Character._meta.app_label
+  => 'objects'
+```
