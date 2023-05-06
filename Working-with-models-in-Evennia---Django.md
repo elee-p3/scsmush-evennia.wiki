@@ -60,12 +60,20 @@ So if you actually look at the database once all of your models are in use, one 
 
 No. It's frakkin terrible. THA WORST.
 
+In Evennia, there are a few main classes, but ***all "things"/entities are subclasses from a base model called `ObjectDb`.***
+
 But wait, there's more.
 
 Evennia has an extremely DEEP inheritance hierarchy. If you know anything about inheritance, you know that it is a) best avoided, and b) if you need to use it and it really is the best tool for the job (which it usually isn't), you should intentionally make your inheritance hierarchies as shallow as possible. So what did Evennia do?
 
 ```
-     ObjectDb
+     django.db.models.base.Model
+         |
+     SharedMemoryModel <--- abstract so it doesn't have a database table
+         |
+     TypedObject  <---- abstract so it doesn't have a database table
+         |
+     ObjectDb  <---- zzissss guy creates the database table (objects_objectdb)
          |
      DefaultObject
          |
@@ -76,7 +84,7 @@ Evennia has an extremely DEEP inheritance hierarchy. If you know anything about 
 
 Shit like ☝️ that. The full tree is HUGE. Plz hold....[here you go](https://www.evennia.com/docs/0.9.5/Typeclasses.html#typeclasses).
 
-So yeah...good luck.
+So yeah...good luck. If you want to know what anything does, you need to read through 7 different classes and mentally compose the whole thing and your brain. Yay!
 
 ## Apps in Django
 
