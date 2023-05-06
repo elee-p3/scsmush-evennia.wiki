@@ -109,6 +109,8 @@ author = models.ForeignKey(
 
 In this case, the built-in Evennia model `Character` is in the `objects` app provided by Evennia.
 
+This does not just apply to Evennia models. This is an aspect of Django, so it will ALSO apply when you are using one of _your own_ app's bits in a different one of your apps.
+
 ### Figuring out what app an Evennia model is in
 
 Pretty tricky actually. Maybe there's an easier way, but what I figured out is that all Django model classes are automatically tagged with a hidden app label field. All you have to do is get your hands on the class and you an figure out what app its in. This can be done easily in `evennia shell`:
