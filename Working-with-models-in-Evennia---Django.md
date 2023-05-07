@@ -1,7 +1,7 @@
 # Disclaimer
 For anybody outside of this random hobby project that stumbles upon this out of context: it is a fundamentally _amazing_ thing that a group of people build something that brings their community value and then go so far as to release it for free and with support for the rest of the world to use. We give a huge thanks and deep respect to those who have put their blood, sweat, and tears into Evennia.
 
-But, you know, half the fun of being a software engineer / programmer / etc. is complaining about how other people do stuff in their software (even if you have plenty of buried bodies in your past code, yourself), so...
+But, you know, half the fun of being a software engineer / programmer / etc. is complaining about how other people do stuff in their software (even if you, yourself, have plenty of skeletons buried in your past work 🙄 😬 ), so...
 
 # Background
 
