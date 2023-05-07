@@ -69,17 +69,18 @@ No. It's frakkin terrible. THA WORST.
 
 ### Code for STI in Django
 
-There are a bunch of additional disclaimers here, but for the most part you can use STI in Django simply by creating new models and using normal Python inheritance to inherit from your existing model. For instance, in the example above, we could have:
+There are a bunch of additional disclaimers I should be making here, but for simplicity's sake let's just say you can use STI in Django by creating new models and using normal Python inheritance to inherit from your existing models. For instance, in the example above, we could have:
 
 ```python
 from django.db.models.base import Model
-class Person(Model):
+
+class Person(Model): # <-- inherits from Django base Model class
   # stuff goes here
 
-class Employee(Person):
+class Employee(Person): # <-- inherits from Person model
   # other stuff
 
-class FacultyMember(Employee):
+class FacultyMember(Employee): # <-- inherits from Employee model
   # yet more stuff
 
 #... and so on
