@@ -11,6 +11,10 @@ Django allows [polymorphism](https://en.wikipedia.org/wiki/Polymorphism_(compute
 
 STI operates by creating one, single table for an entire inheritance tree of models. The table has columns for the UNION of ALL fields in ALL the models in the inheritance tree, as well as an extra column that tells you what sub-type a given row is.
 
+As with all things in Django and its spiritual siblings (e.g., Ruby on Rails, Laravel, etc.), STI is completely magicked away under the hood. To use it in Django, you simply enact "normal" Python3+ class inheritance. Some caveats apply. See below.
+
+### STI Example
+
 Yeah, that made no sense. Here's a concrete example. Say you have the following abstract hierarchy of models you want to achieve:
 
 ```
@@ -62,6 +66,44 @@ What STI does is create ONLY ONE DATABASE TABLE for ALL of those models. That on
 So if you actually look at the database once all of your models are in use, one row will conceptually be a base `Person` and will only have the minimum columns filled in and the next row could be a `FacultyMember` with all of the `Person`, `Employe`, and `FacultyMember` fields filled in. The only thing that would tell them apart is the for one, `type` would be set to the string `"Person"` and for the other the string `"FacultyMember"`. Awesome, right?
 
 No. It's frakkin terrible. THA WORST.
+
+### Code for STI in Django
+
+There are a bunch of additional disclaimers here, but for the most part you can use STI in Django simply by creating new models and using normal Python inheritance to inherit from your existing model. For instance, in the example above, we could have:
+
+```python
+from django.db.models.base import Model
+class Person(Model):
+  # stuff goes here
+
+class Employee(Person):
+  # other stuff
+
+class FacultyMember(Employee):
+  # yet more stuff
+
+#... and so on
+```
+
+Note that when generating migrations, no migrations (nor associated tables) will be generated for "abstract" classes. (Note that Python doesn't have a _native_ notion of "abstract" classes [but Django does](https://docs.djangoproject.com/en/4.2/ref/models/options/#abstract).) This is why some of the classes in the Evennia typeclass hierarchy don't show up at the database level. For instance, `SharedMemoryModel` and `TypedObject` are abstract classes:
+
+```python
+class SharedMemoryModel(Model, metaclass=SharedMemoryModelBase):
+    """
+    Base class for idmapped objects. Inherit from `this`.
+    """
+
+    objects = SharedMemoryManager()
+
+    class Meta(object):
+        abstract = True
+
+    ...
+```
+
+### Inheritance and the Evennia Typeclass hierarchy
+
+> "What is a Typeclass?" Oh boy, that's a whole 'nother topic for another day. TL;DR: just think of it as a subclass of Django `Model` with some extra scaffolding for Evennia stuff. If you're working with core in-game objects like rooms, characters, etc., you're working with Typeclasses. See [their docs](https://www.evennia.com/docs/0.9.5/Typeclasses.html?highlight=typeclasses) for more.
 
 In Evennia, there are a few main classes, but ***all "things"/entities are subclasses from a base model called `ObjectDb`.***
 
