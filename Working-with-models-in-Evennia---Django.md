@@ -146,7 +146,7 @@ So yeah...good luck. If you want to know what anything does, you need to read th
 
 ## Apps in Django
 
-Apps are the core unit of module/bundling in Django. The idea is that all the models, views, controllers, etc. for one unit of functionality are all separable and independently distributable in distinct apps. See [the starting tutorial](https://docs.djangoproject.com/en/4.2/intro/tutorial01/#creating-the-polls-app) for more info.
+Apps are the core unit of module/bundling in Django. The idea is that all the models, views, controllers, etc. for one unit of functionality are all separable and independently distributable in distinct apps. See [the Django docs](https://docs.djangoproject.com/en/4.2/ref/applications/#projects-and-applications) for more info.
 
 This is an important concept and distinction because:
 
