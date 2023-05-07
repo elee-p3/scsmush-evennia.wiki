@@ -61,9 +61,9 @@ What STI does is create ONLY ONE DATABASE TABLE for ALL of those models. That on
 * has_tenure: `TINYINT` (no booleans in MySQL, just use 0 or 1)
 * student_num: `INTEGER`
 * grade: `INTEGER`
-* type: `VARCHAR(128)`  <--- 🤨 WTF IS THIS?! Django adds this extra column (and manages its value automatically) to keep track of subclasses
+* type: `VARCHAR(128)`  <--- 🤨 WTF IS THIS?! Django adds this extra column (and manages its value automatically)
 
-So if you actually look at the database once all of your models are in use, one row will conceptually be a base `Person` and will only have the minimum columns filled in and the next row could be a `FacultyMember` with all of the `Person`, `Employe`, and `FacultyMember` fields filled in. The only thing that would tell them apart is the for one, `type` would be set to the string `"Person"` and for the other the string `"FacultyMember"`. Awesome, right?
+So if you actually look at the database once all of your models are in use, one row will conceptually be a base `Person` and will only have the minimum columns filled in and the next row could be a `FacultyMember` with all of the `Person`, `Employee`, and `FacultyMember` fields filled in. The only thing that would tell them apart is that for one row, the `type` column would be set (automatically by Django) to the string `"Person"`, and for the other row, the string `"FacultyMember"`. Awesome, right?
 
 No. It's frakkin terrible. THA WORST.
 
