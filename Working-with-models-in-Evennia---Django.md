@@ -65,7 +65,19 @@ What STI does is create ONLY ONE DATABASE TABLE for ALL of those models. That on
 
 So if you actually look at the database once all of your models are in use, one row will conceptually be a base `Person` and will only have the minimum columns filled in and the next row could be a `FacultyMember` with all of the `Person`, `Employee`, and `FacultyMember` fields filled in. The only thing that would tell them apart is that for one row, the `type` column would be set (automatically by Django) to the string `"Person"`, and for the other row, the string `"FacultyMember"`. Awesome, right?
 
-No. It's frakkin terrible. THA WORST.
+It actually seems really cool at first. Django does ALL the magic for you, so everything works exactly as you'd hope. For instance, all of the querying methods built into Django models are automatically filtered correctly for the subclasses:
+
+```python
+# Returns all People rows/objects (including subclasses)
+Person.objects.all()
+
+# Returns only the subset of objects that are ACTUALLY FacultyMembers
+FacultyMember.objects.all()
+```
+
+Similarly, model-to-model relationships will work as you'd want with subclasses. All in all, it's pretty well-implemented.
+
+But no. It's frakkin terrible. THA WORST. Don't do it in your own code!
 
 ### Code for STI in Django
 
