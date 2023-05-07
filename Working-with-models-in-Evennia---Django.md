@@ -7,7 +7,7 @@ But, you know, half the fun of being a software engineer / programmer / etc. is 
 
 ## Single-Table Inheritance
 
-Django allows [polymorphism](https://en.wikipedia.org/wiki/Polymorphism_(computer_science)) and [inheritance](https://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)) in models using an approach called "Single-Table Inheritance." This is a pretty gnarly way of doing things and is best avoided as it really complicates life, but as with all things, it's what Evennia chose to use. (If you're curious about some of the pitfalls of single-table inheritance, [here's one](https://docs.gitlab.com/ee/development/database/single_table_inheritance.html)).
+Django allows [polymorphism](https://en.wikipedia.org/wiki/Polymorphism_(computer_science)) and [inheritance](https://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)) in models using an approach called "Single-Table Inheritance." This is a pretty gnarly way of doing things and is best avoided as it really complicates life, but as with all things overcomplicated and full of rough edges, it's what Evennia chose to leverage extensively. (If you're curious to read about some of the pitfalls of single-table inheritance, [here are some](https://docs.gitlab.com/ee/development/database/single_table_inheritance.html)).
 
 STI operates by creating one, single table for an entire inheritance tree of models. The table has columns for the UNION of ALL fields in ALL the models in the inheritance tree, as well as an extra column that tells you what sub-type a given row is.
 
