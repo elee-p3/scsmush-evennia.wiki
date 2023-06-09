@@ -60,8 +60,9 @@ You'll have to do some platform-specific installation.
    $ cd <project-dir>
    $ git clone https://github.com/evennia/evennia.git
    $ cd evennia
-   $ git checkout master
+   $ git checkout 7fff93647b     # <-- this is important so we're all on EXACTLY the same version of evennia
    ```
+   At the time of this writing, `7fff93647b` is `HEAD` for `evennia/master`, but to avoid unintentional software dependency changes, you'll want to explicitly checkout the specific commit rather than the `master` branch.
    
    Counterintuitively, that `git checkout master` is CRUCIAL as it puts you on v0.9.5. The `main` branch--that's right, they named the two branches `master` and `main` to make it super clear--is the branch for v1.x. Yup. (╯°□°)╯︵ ┻━┻
   
