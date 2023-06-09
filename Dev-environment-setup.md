@@ -64,7 +64,7 @@ You'll have to do some platform-specific installation.
    ```
    At the time of this writing, `7fff93647b` is `HEAD` for `evennia/master`, but to avoid unintentional software dependency changes, you'll want to explicitly checkout the specific commit rather than the `master` branch.
    
-   Counterintuitively, that `git checkout master` is CRUCIAL as it puts you on v0.9.5. The `main` branch--that's right, they named the two branches `master` and `main` to make it super clear--is the branch for v1.x. Yup. (╯°□°)╯︵ ┻━┻
+   Counterintuitively, it is CRUCIAL that we pull our evennia commits from the `master` branch as it puts us on v0.9.5. The `main` branch--that's right, they named the two branches `master` and `main` to make it super clear--is the branch for v1.x. Yup. (╯°□°)╯︵ ┻━┻
   
 3. Set up your `virtualenv` for this project.
    
