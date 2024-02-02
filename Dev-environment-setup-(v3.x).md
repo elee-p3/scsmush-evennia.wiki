@@ -242,6 +242,8 @@ You'll have to do some platform-specific installation.
    $ py -3.11 -m pip install --upgrade pip   # Old pip versions may be an issue on Mac.
    $ py -3.11 -m pip install --upgrade setuptools   # Ditto concerning Mac issues.
    $ py -3.11 -m pip install evennia==3.1
+   $ py -3.11 -m pip install --upgrade pywin32
+   $ py -3.11 -m evennia     # For some stupid reason this is required exactly once ON WINDOWS ONLY :/
    ```
    
 6. Run all of the database migrations.
