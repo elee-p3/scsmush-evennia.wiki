@@ -169,7 +169,121 @@ You'll have to do some platform-specific installation.
 
 ### Windows
 
-TODO(Ugen)
+1. Get the [Python 3.11.7 release](https://www.python.org/downloads/release/python-3117/).
+   Technically you can use a number of other releases, but this is a guaranteed-to-work version that comes with
+   out-of-the-box installers.
+  
+2. Enter your `project-dir` (if you hadn't already):
+   
+   ```
+   $ cd <project-dir>
+   ```
+  
+3. Set up your `virtualenv` for this project.
+   
+   NOTE: We use virtualenv because that was what was suggested at the time evennia v0.9.5 was released. Since then, virtualenv
+   was folded into python 3.11+ as `venv` and no longer requires a separate tool.
+   
+   `virtualenv` was a stand-alone tool used to make it easy to manage multiple python projects that used different python
+   versions on a single machine. You create a `virtualenv` that you activate for your project, and when active, only the
+   python version and installed packages for your particular project will be seen by running python code. Read more
+   in this [virtualenv addendum](https://www.evennia.com/docs/0.9.5/Glossary.html#virtualenv).
+   
+   If that doesn't make sense, don't worry about it. Just blindly execute the following commands and move on ;)
+   
+   First, make sure that you have `virtualenv` installed for the 3+ version of python:
+   
+   ```
+   $ py -3.11 -m pip install --upgrade pip
+   $ py -3.11 -m pip install virtualenv
+   ```
+   
+   Make sure you are in your `project-dir`!
+   
+   ```
+   $ cd <project-dir>
+   ```
+   Then create a new virtual environment called `evenv` (evennia env).
+   
+   ```
+   $ virtualenv -p <path-to-python3.11.7> evenv
+   ```
+   For instance, on this machine, `<path-to-python3.11.7>` is `/usr/local/bin/python3.11`. To figure out where python3.11 is
+   installed on your machine, you can use `where`, and choose the path for the appropriate python installation:
+   
+   ```
+   $ where python
+   ```
+
+4. Activate your virtualenv prior to every working session.
+   
+   Change to your project directory and then execute the activation script in your current shell using `source`:
+   
+   ```
+   $ cd <project-dir>
+   $ source evenv/bin/activate
+   ```
+   
+   **NOTE:** you will need to do this **_in every terminal window_** in which you want to work on or run your project.
+   
+   When you are done working after each session, your can just close all of your terminal windows that are using the virtualenv.
+   If you want to turn off the virtualenv and keep a terminal, you can turn it off from any directory using the `deactivate`
+   command:
+   
+   ```
+   $ deactivate
+   ```
+
+5. Upgrade `pip` (the [package manager for Python](https://pypi.org/project/pip/)) and install the python packages you'll need.
+   As always, make sure you're in your `project-dir`:
+   
+   ```
+   $ cd <project-dir>
+   $ py -3.11 -m pip install --upgrade pip   # Old pip versions may be an issue on Mac.
+   $ py -3.11 -m pip install --upgrade setuptools   # Ditto concerning Mac issues.
+   $ py -3.11 -m pip install evennia==3.1
+   ```
+   
+6. Run all of the database migrations.
+   
+   For this you first need to change into the SCSMUSH application directory!
+   
+   ```
+   $ cd <project-dir>/scsmush-evennia
+   $ evennia migrate
+   ```
+   
+7. Set up the stuff that isn't checked into version control:
+   
+   If you're not familiar, git uses a file called `.gitignore` to specify files that, if detected locally, should NOT be committed and should
+   instead be ignored.
+   
+   The file `server/conf/secret_settings.py`, if used, contains sensitive credentials and should not be checked into source control. You'll need
+   to recreate your own. If developing locally (not a production deployment), you can get by with an empty secrets file, so just make an empty one:
+   
+   ```
+   $ cd <project-dir>/scsmush-evennia
+   $ touch server/conf/secret_settings.py
+   ```
+   
+8. Start the server for the first time to create the superuser account.
+   
+   ```
+   $ cd <project-dir>/scsmush-evennia
+   $ evennia start
+   ```
+   
+   You'll be prompted to set the username and credentials for the server's superuser (admin/first/primordial/uber) account. If you're only setting
+   up your local development copy you can input whatever you want. It's only going to affect the server that you run on your own machine to test
+   your own changes (scsmush.com will not be affected).
+   
+   **_DO_** remember the username/password you choose, however, as you'll need it to log in locally!
+   
+   Once you've finished this you can shut the server back down if you don't plan to do further development / playtesting:
+   
+   ```
+   $ evennia stop
+   ```
 
 ## Run the damn thing!
 
