@@ -55,17 +55,11 @@ You'll have to do some platform-specific installation.
    Technically you can use a number of other releases, but this is a guaranteed-to-work version that comes with
    out-of-the-box installers.
   
-2. Enter your `project-dir` (if you hadn't already) and clone the evennia repo:
+2. Enter your `project-dir` (if you hadn't already):
    
    ```
    $ cd <project-dir>
-   $ git clone https://github.com/evennia/evennia.git
-   $ cd evennia
-   $ git checkout 7fff93647b     # <-- this is important so we're all on EXACTLY the same version of evennia
    ```
-   At the time of this writing, `7fff93647b` is `HEAD` for `evennia/master`, but to avoid unintentional software dependency changes, you'll want to explicitly checkout the specific commit rather than the `master` branch.
-   
-   Counterintuitively, it is CRUCIAL that we pull our evennia commits from the `master` branch as it puts us on v0.9.5. The `main` branch--that's right, they named the two branches `master` and `main` to make it super clear--is the branch for v1.x. Yup. (╯°□°)╯︵ ┻━┻
   
 3. Set up your `virtualenv` for this project.
    
@@ -82,11 +76,11 @@ You'll have to do some platform-specific installation.
    First, make sure that you have `virtualenv` installed for the 3+ version of python:
    
    ```
-   $ pip3 install --upgrade pip
-   $ pip3 install virtualenv
+   $ python3.11 -m pip install --upgrade pip
+   $ python3.11 -m pip install virtualenv
    ```
    
-   Make sure you are in your project directory!
+   Make sure you are in your `project-dir`!
    
    ```
    $ cd <project-dir>
@@ -94,13 +88,13 @@ You'll have to do some platform-specific installation.
    Then create a new virtual environment called `evenv` (evennia env).
    
    ```
-   $ virtualenv -p <path-to-python3.9.5> evenv
+   $ virtualenv -p <path-to-python3.11.7> evenv
    ```
-   For instance, on this machine, `<path-to-python3.9.5>` is `/usr/local/bin/python3.9`. To figure out where python3.9 is
+   For instance, on this machine, `<path-to-python3.11.7>` is `/usr/local/bin/python3.11`. To figure out where python3.11 is
    installed on your machine, you can use `which`:
    
    ```
-   $ which python3.9
+   $ which python3.11
    ```
 
 4. Activate your virtualenv prior to every working session.
@@ -121,14 +115,15 @@ You'll have to do some platform-specific installation.
    ```
    $ deactivate
    ```
+
 5. Upgrade `pip` (the [package manager for Python](https://pypi.org/project/pip/)) and install the python packages you'll need.
    As always, make sure you're in your `project-dir`:
    
    ```
    $ cd <project-dir>
-   $ pip install --upgrade pip   # Old pip versions may be an issue on Mac.
-   $ pip install --upgrade setuptools   # Ditto concerning Mac issues.
-   $ pip install -e evennia
+   $ python3.11 -m pip install --upgrade pip   # Old pip versions may be an issue on Mac.
+   $ python3.11 -m pip install --upgrade setuptools   # Ditto concerning Mac issues.
+   $ python3.11 -m pip install evennia==3.1
    ```
    
 6. Run all of the database migrations.
