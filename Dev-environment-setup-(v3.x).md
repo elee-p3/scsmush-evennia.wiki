@@ -221,7 +221,7 @@ You'll have to do some platform-specific installation.
    
    ```
    $ cd <project-dir>
-   $ source evenv/bin/activate
+   $ evenv\Scripts\activate
    ```
    
    **NOTE:** you will need to do this **_in every terminal window_** in which you want to work on or run your project.
