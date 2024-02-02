@@ -1,10 +1,10 @@
 This project uses the following underlying dependencies:
 
 * git ([installation instructions](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git))
-* Evennia v0.9.5
-* Python v3.9.5
-* Django v3.2
-* Twisted v21.0+
+* Evennia v3.1
+* Python v3.11.7
+* Django v4.2
+* Twisted v23.10+
 
 ## Install git
 
@@ -18,11 +18,11 @@ If this works, great! If not, [follow these installation instructions](https://g
 
 ## Create your project directory
 
-Create a project directory to hold ALL the SCSMUSH source and files wherever you like. For instance, on mac/linux:
+Create a project directory to hold ALL the SCSMUSH source and files wherever you like. By convention, we use "scsmush."
 
 ```
-$ cd ~/Documents/workspace
-$ mkdir scsmush
+- /path/to/where/you/want/your/files
+  - scsmush
 ```
 From here on, this new directory you created will be referred to as `project-dir`.
 
@@ -36,12 +36,14 @@ Enter your `project-dir` and clone the SCSMUSH git repo. You'll have to have you
 [GitHub ssh keys](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
 set up before doing this.
 
+The following is the linux/mac shell syntax. If you're using windows or using a GUI, you may go about this a different way.
+
 ```
 $ cd <project-dir>
 $ git clone git@github.com:elee-p3/scsmush-evennia.git
 ```
 
-This will create an `scs-mush-evennia` directory inside of your `project-dir`.
+This will create an `scsmush-evennia` directory inside of your `project-dir`. This new directory is called the `game-dir` in Evennia parlance.
 
 ## Install Evennia and prerequisites
 
@@ -49,10 +51,9 @@ You'll have to do some platform-specific installation.
 
 ### MacOS
 
-1. For local development, get the [Python 3.9.5 release](https://www.python.org/downloads/release/python-395/).
+1. Get the [Python 3.11.7 release](https://www.python.org/downloads/release/python-3117/).
    Technically you can use a number of other releases, but this is a guaranteed-to-work version that comes with
-   out-of-the-box installers. **_For production use cases, you should use a more modern version that has all the
-   subsequent security patches!_**
+   out-of-the-box installers.
   
 2. Enter your `project-dir` (if you hadn't already) and clone the evennia repo:
    
