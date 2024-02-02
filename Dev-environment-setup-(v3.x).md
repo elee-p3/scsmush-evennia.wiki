@@ -265,7 +265,7 @@ You'll have to do some platform-specific installation.
    
    ```
    $ cd <project-dir>/scsmush-evennia
-   $ touch server/conf/secret_settings.py
+   $ type NUL > server/conf/secret_settings.py
    ```
    
 8. Start the server for the first time to create the superuser account.
