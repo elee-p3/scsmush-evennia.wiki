@@ -52,7 +52,7 @@ You'll have to do some platform-specific installation.
 ### MacOS/Linux
 note: for Linux, replace all
 ```
-$ python3.11 -m pip install virtualenv
+python3.11 -m pip install virtualenv
 ```
 commands with
 ```
