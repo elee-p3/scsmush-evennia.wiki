@@ -49,7 +49,15 @@ This will create an `scsmush-evennia` directory inside of your `project-dir`. Th
 
 You'll have to do some platform-specific installation.
 
-### MacOS
+### MacOS/Linux
+note: for Linux, replace all
+```
+$ python3.11 -m pip install virtualenv
+```
+commands with
+```
+curl -sS https://bootstrap.pypa.io/get-pip.py | python3.11
+```
 
 1. Get the [Python 3.11.7 release](https://www.python.org/downloads/release/python-3117/).
    Technically you can use a number of other releases, but this is a guaranteed-to-work version that comes with
