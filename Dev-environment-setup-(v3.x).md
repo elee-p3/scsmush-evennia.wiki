@@ -216,7 +216,7 @@ curl -sS https://bootstrap.pypa.io/get-pip.py | python3.11
    ```
    $ virtualenv -p <path-to-python3.11.7> evenv
    ```
-   For instance, on this machine, `<path-to-python3.11.7>` is `/usr/local/bin/python3.11`. To figure out where python3.11 is
+   For instance, on this machine, `<path-to-python3.11.7>` is `C:\Users\Ugen\AppData\Local\Programs\Python\Python311\python.exe`. To figure out where python3.11 is
    installed on your machine, you can use `where`, and choose the path for the appropriate python installation:
    
    ```
